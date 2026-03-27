@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaGrid</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo"><i class="fa-solid fa-water"></i> AquaGrid</div>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" class="nav-item active" data-page="home">Home</a></li>
+      <li><a href="#" class="nav-item" data-page="dashboard">Dashboard</a></li>
+      <li><a href="#" class="nav-item" data-page="myarea">My Area</a></li>
+      <li><a href="#" class="nav-item" data-page="alerts">Alerts</a></li>
+      <li><a href="#" class="nav-item" data-page="community">Community</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <section class="page active" id="home">
+    <div class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <span class="badge-pill"><i class="fa-solid fa-circle-dot pulse"></i> Live Monitoring</span>
+        <h1>AquaGrid</h1>
+        <p class="subtitle">Tracking the hidden environmental cost of AI</p>
+        <p class="hero-desc">Real-time visibility into water consumption, heat output, and noise pollution from AI data centers near you.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="navigate('dashboard')"><i class="fa-solid fa-map-location-dot"></i> View Live Map</button>
+          <button class="btn-outline" onclick="navigate('myarea')"><i class="fa-solid fa-location-crosshairs"></i> My Area</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card"><i class="fa-solid fa-droplet"></i><span class="stat-num">2.4B</span><span>Liters/day</span></div>
+        <div class="stat-card"><i class="fa-solid fa-temperature-high"></i><span class="stat-num">+3.2°C</span><span>Avg Heat Rise</span></div>
+        <div class="stat-card"><i class="fa-solid fa-volume-high"></i><span class="stat-num">78 dB</span><span>Peak Noise</span></div>
+        <div class="stat-card"><i class="fa-solid fa-server"></i><span class="stat-num">12,400</span><span>Centers Tracked</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD PAGE -->
+  <section class="page" id="dashboard">
+    <div class="page-header">
+      <h2><i class="fa-solid fa-map-location-dot"></i> Live Dashboard</h2>
+      <p>Real-time environmental data from AI data centers worldwide</p>
+    </div>
+    <div class="dashboard-grid">
+      <div class="map-container card">
+        <div class="map-toolbar">
+          <span class="map-title"><i class="fa-solid fa-globe"></i> Global Impact Map</span>
+          <div class="layer-toggles">
+            <label class="toggle-chip active" id="toggle-heat" onclick="toggleLayer('heat')">
+              <i class="fa-solid fa-fire"></i> Heat
+            </label>
+            <label class="toggle-chip active" id="toggle-water" onclick="toggleLayer('water')">
+              <i class="fa-solid fa-droplet"></i> Water
+            </label>
+            <label class="toggle-chip active" id="toggle-noise" onclick="toggleLayer('noise')">
+              <i class="fa-solid fa-volume-high"></i> Noise
+            </label>
+          </div>
+        </div>
+        <div class="map-placeholder" id="mapPlaceholder">
+          <div class="map-bg">
+            <div class="map-dot" style="top:30%;left:25%" data-type="heat"><span class="dot-ring heat-dot"></span></div>
+            <div class="map-dot" style="top:45%;left:60%" data-type="water"><span class="dot-ring water-dot"></span></div>
+            <div class="map-dot" style="top:55%;left:40%" data-type="noise"><span class="dot-ring noise-dot"></span></div>
+            <div class="map-dot" style="top:25%;left:70%" data-type="heat"><span class="dot-ring heat-dot"></span></div>
+            <div class="map-dot" style="top:65%;left:75%" data-type="water"><span class="dot-ring water-dot"></span></div>
+            <div class="map-dot" style="top:40%;left:15%" data-type="noise"><span class="dot-ring noise-dot"></span></div>
+            <div class="map-dot" style="top:70%;left:30%" data-type="heat"><span class="dot-ring heat-dot"></span></div>
+            <div class="map-dot" style="top:20%;left:50%" data-type="water"><span class="dot-ring water-dot"></span></div>
+            <div class="map-grid-lines"></div>
+            <div class="map-label" style="top:30%;left:25%">Virginia, US</div>
+            <div class="map-label" style="top:45%;left:60%">Frankfurt, DE</div>
+            <div class="map-label" style="top:55%;left:40%">London, UK</div>
+            <div class="map-label" style="top:25%;left:70%">Singapore</div>
+          </div>
+        </div>
+        <div class="map-legend">
+          <span><span class="legend-dot heat-dot"></span> Heat</span>
+          <span><span class="legend-dot water-dot"></span> Water</span>
+          <span><span class="legend-dot noise-dot"></span> Noise</span>
+        </div>
+      </div>
+
+      <div class="side-panel">
+        <div class="card status-card">
+          <h3><i class="fa-solid fa-signal"></i> Status Overview</h3>
+          <div class="status-list">
+            <div class="status-row"><span>Virginia, US</span><span class="badge critical">Critical</span></div>
+            <div class="status-row"><span>Frankfurt, DE</span><span class="badge high">High Risk</span></div>
+            <div class="status-row"><span>London, UK</span><span class="badge moderate">Moderate</span></div>
+            <div class="status-row"><span>Singapore</span><span class="badge safe">Safe</span></div>
+            <div class="status-row"><span>Tokyo, JP</span><span class="badge moderate">Moderate</span></div>
+            <div class="status-row"><span>Sydney, AU</span><span class="badge safe">Safe</span></div>
+          </div>
+        </div>
+        <div class="card metrics-card">
+          <h3><i class="fa-solid fa-chart-bar"></i> Today's Metrics</h3>
+          <div class="metric-bar-wrap">
+            <div class="metric-label"><i class="fa-solid fa-fire"></i> Heat <span>82%</span></div>
+            <div class="metric-bar"><div class="bar-fill heat-fill" style="width:82%"></div></div>
+          </div>
+          <div class="metric-bar-wrap">
+            <div class="metric-label"><i class="fa-solid fa-droplet"></i> Water <span>67%</span></div>
+            <div class="metric-bar"><div class="bar-fill water-fill" style="width:67%"></div></div>
+          </div>
+          <div class="metric-bar-wrap">
+            <div class="metric-label"><i class="fa-solid fa-volume-high"></i> Noise <span>54%</span></div>
+            <div class="metric-bar"><div class="bar-fill noise-fill" style="width:54%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY AREA PAGE -->
+  <section class="page" id="myarea">
+    <div class="page-header">
+      <h2><i class="fa-solid fa-location-crosshairs"></i> My Area</h2>
+      <p>Check environmental impact levels near your location</p>
+    </div>
+    <div class="myarea-wrap">
+      <div class="card search-card">
+        <div class="search-row">
+          <input type="text" id="locationInput" placeholder="Enter city, zip code, or address..." />
+          <button class="btn-primary" onclick="checkArea()"><i class="fa-solid fa-magnifying-glass"></i> Check</button>
+        </div>
+        <div class="quick-locations">
+          <span>Quick:</span>
+          <button class="quick-btn" onclick="setLocation('New York, US')">New York</button>
+          <button class="quick-btn" onclick="setLocation('London, UK')">London</button>
+          <button class="quick-btn" onclick="setLocation('Tokyo, JP')">Tokyo</button>
+          <button class="quick-btn" onclick="setLocation('Sydney, AU')">Sydney</button>
+        </div>
+      </div>
+
+      <div id="areaResults" class="area-results hidden">
+        <div class="results-header">
+          <h3 id="areaName"><i class="fa-solid fa-map-pin"></i> —</h3>
+          <div id="overallRisk" class="overall-risk"></div>
+        </div>
+        <div class="metrics-grid">
+          <div class="card metric-detail-card" id="waterCard">
+            <div class="metric-icon"><i class="fa-solid fa-droplet"></i></div>
+            <div class="metric-info">
+              <span class="metric-title">Water Usage</span>
+              <span class="metric-value" id="waterVal">—</span>
+              <div class="metric-bar sm"><div class="bar-fill water-fill" id="waterBar" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div class="card metric-detail-card" id="noiseCard">
+            <div class="metric-icon"><i class="fa-solid fa-volume-high"></i></div>
+            <div class="metric-info">
+              <span class="metric-title">Noise Level</span>
+              <span class="metric-value" id="noiseVal">—</span>
+              <div class="metric-bar sm"><div class="bar-fill noise-fill" id="noiseBar" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div class="card metric-detail-card" id="heatCard">
+            <div class="metric-icon"><i class="fa-solid fa-temperature-high"></i></div>
+            <div class="metric-info">
+              <span class="metric-title">Heat Level</span>
+              <span class="metric-value" id="heatVal">—</span>
+              <div class="metric-bar sm"><div class="bar-fill heat-fill" id="heatBar" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERTS PAGE -->
+  <section class="page" id="alerts">
+    <div class="page-header">
+      <h2><i class="fa-solid fa-bell"></i> Alerts</h2>
+      <p>Subscribe to receive real-time environmental alerts for your area</p>
+    </div>
+    <div class="alerts-wrap">
+      <div class="card alert-form-card">
+        <h3><i class="fa-solid fa-envelope-open-text"></i> Subscribe to Alerts</h3>
+        <p class="form-desc">Get notified when risk levels change in your area.</p>
+        <form id="alertForm" onsubmit="subscribeAlert(event)">
+          <div class="form-group">
+            <label><i class="fa-solid fa-envelope"></i> Email Address *</label>
+            <input type="email" id="alertEmail" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-phone"></i> Phone Number <span class="optional">(optional)</span></label>
+            <input type="tel" id="alertPhone" placeholder="+1 (555) 000-0000" />
+          </div>
+          <div class="form-group" id="carrierGroup">
+            <label><i class="fa-solid fa-signal"></i> Carrier <span class="optional">(required for SMS)</span></label>
+            <select id="alertCarrier">
+              <option value="att">AT&T</option>
+              <option value="tmobile">T-Mobile</option>
+              <option value="verizon">Verizon</option>
+              <option value="sprint">Sprint</option>
+              <option value="boost">Boost Mobile</option>
+              <option value="cricket">Cricket</option>
+              <option value="metro">Metro PCS</option>
+              <option value="uscellular">US Cellular</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-location-dot"></i> Location</label>
+            <input type="text" id="alertLocation" placeholder="City or zip code" />
+          </div>
+          <div class="alert-types">
+            <p><i class="fa-solid fa-sliders"></i> Alert Types</p>
+            <div class="checkbox-group">
+              <label class="checkbox-item"><input type="checkbox" checked /> <span>Heat Alerts</span></label>
+              <label class="checkbox-item"><input type="checkbox" checked /> <span>Water Usage Alerts</span></label>
+              <label class="checkbox-item"><input type="checkbox" checked /> <span>Noise Alerts</span></label>
+              <label class="checkbox-item"><input type="checkbox" /> <span>Critical Only</span></label>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary full-width"><i class="fa-solid fa-bell"></i> Subscribe Now</button>
+        </form>
+        <div id="alertError" class="error-msg hidden"></div>
+        <div id="alertSuccess" class="success-msg hidden">
+          <i class="fa-solid fa-circle-check"></i> You're subscribed! Alerts will be sent to your email.
+        </div>
+      </div>
+
+      <div class="card recent-alerts-card">
+        <h3><i class="fa-solid fa-triangle-exclamation"></i> Recent Alerts</h3>
+        <div class="alert-feed">
+          <div class="alert-item critical"><span class="alert-badge critical">Critical</span><div><strong>Virginia, US</strong><p>Water usage exceeded 95% capacity. Immediate action required.</p><small>2 min ago</small></div></div>
+          <div class="alert-item high"><span class="alert-badge high">High</span><div><strong>Frankfurt, DE</strong><p>Heat output elevated — +4.1°C above baseline.</p><small>18 min ago</small></div></div>
+          <div class="alert-item moderate"><span class="alert-badge moderate">Moderate</span><div><strong>London, UK</strong><p>Noise levels at 72 dB during off-peak hours.</p><small>1 hr ago</small></div></div>
+          <div class="alert-item safe"><span class="alert-badge safe">Resolved</span><div><strong>Tokyo, JP</strong><p>Heat levels returned to normal range.</p><small>3 hr ago</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY PAGE -->
+  <section class="page" id="community">
+    <div class="page-header">
+      <h2><i class="fa-solid fa-people-group"></i> Community Protection</h2>
+      <p>Actions you can take to reduce environmental impact in your area</p>
+    </div>
+    <div class="community-wrap">
+      <div class="tips-grid">
+        <div class="card tip-card">
+          <div class="tip-icon water"><i class="fa-solid fa-droplet"></i></div>
+          <h3>Reduce Water Usage During Peak Hours</h3>
+          <p>AI data centers consume massive amounts of water for cooling. Avoid high-consumption activities (laundry, irrigation) between 2–6 PM when data center demand peaks.</p>
+          <div class="tip-impact"><i class="fa-solid fa-chart-line"></i> Impact: <span class="badge safe">High</span></div>
+        </div>
+        <div class="card tip-card">
+          <div class="tip-icon noise"><i class="fa-solid fa-ear-deaf"></i></div>
+          <h3>Limit Outdoor Exposure During High Noise</h3>
+          <p>When noise alerts are active (above 70 dB), limit time near data center zones. Use noise-canceling solutions and keep windows closed during peak operational hours.</p>
+          <div class="tip-impact"><i class="fa-solid fa-chart-line"></i> Impact: <span class="badge moderate">Medium</span></div>
+        </div>
+        <div class="card tip-card">
+          <div class="tip-icon heat"><i class="fa-solid fa-flag"></i></div>
+          <h3>Report Disturbances</h3>
+          <p>Document and report unusual heat, noise, or water disruptions to local authorities and environmental agencies. Community reports drive regulatory action.</p>
+          <div class="tip-impact"><i class="fa-solid fa-chart-line"></i> Impact: <span class="badge high">Critical</span></div>
+        </div>
+        <div class="card tip-card">
+          <div class="tip-icon safe"><i class="fa-solid fa-solar-panel"></i></div>
+          <h3>Advocate for Renewable Energy</h3>
+          <p>Support local policies requiring data centers to use renewable energy sources. Reduced fossil fuel use lowers heat output and water consumption significantly.</p>
+          <div class="tip-impact"><i class="fa-solid fa-chart-line"></i> Impact: <span class="badge safe">High</span></div>
+        </div>
+        <div class="card tip-card">
+          <div class="tip-icon water"><i class="fa-solid fa-recycle"></i></div>
+          <h3>Support Water Recycling Initiatives</h3>
+          <p>Advocate for greywater recycling programs in your municipality. Pressure local data centers to adopt closed-loop cooling systems that reuse water.</p>
+          <div class="tip-impact"><i class="fa-solid fa-chart-line"></i> Impact: <span class="badge moderate">Medium</span></div>
+        </div>
+        <div class="card tip-card">
+          <div class="tip-icon noise"><i class="fa-solid fa-users"></i></div>
+          <h3>Join Local Environmental Groups</h3>
+          <p>Connect with community organizations monitoring data center expansion. Collective advocacy is the most effective tool for driving corporate accountability.</p>
+          <div class="tip-impact"><i class="fa-solid fa-chart-line"></i> Impact: <span class="badge safe">High</span></div>
+        </div>
+      </div>
+
+      <div class="card report-card">
+        <h3><i class="fa-solid fa-flag"></i> Report an Issue</h3>
+        <form onsubmit="submitReport(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Location</label><input type="text" placeholder="Address or area" /></div>
+            <div class="form-group">
+              <label>Issue Type</label>
+              <select>
+                <option>Excessive Heat</option>
+                <option>Water Disruption</option>
+                <option>Noise Pollution</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Description</label><textarea placeholder="Describe what you observed..." rows="3"></textarea></div>
+          <button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Submit Report</button>
+        </form>
+        <div id="reportSuccess" class="success-msg hidden"><i class="fa-solid fa-circle-check"></i> Report submitted. Thank you for helping your community!</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <span><i class="fa-solid fa-water"></i> AquaGrid &copy; 2025</span>
+      <span>Tracking the hidden environmental cost of AI</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
